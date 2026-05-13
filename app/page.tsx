@@ -111,12 +111,18 @@ function clamp(value: number, min: number, max: number) {
 }
 
 function formatDuration(milliseconds: number) {
+  const { hours, minutes, seconds } = getDurationParts(milliseconds);
+
+  return `${hours}時間${minutes}分${seconds}秒`;
+}
+
+function getDurationParts(milliseconds: number) {
   const totalSeconds = Math.floor(Math.max(0, milliseconds) / 1000);
   const hours = Math.floor(totalSeconds / 3600);
   const minutes = Math.floor((totalSeconds % 3600) / 60);
   const seconds = totalSeconds % 60;
 
-  return `${hours}時間${minutes}分${seconds}秒`;
+  return { hours, minutes, seconds };
 }
 
 function getHungerStatus(elapsedMs: number) {
@@ -133,6 +139,21 @@ function pickSupportMessage(current?: string) {
   const index = Math.floor(Math.random() * candidates.length);
 
   return candidates[index] ?? SUPPORT_MESSAGES[0];
+}
+
+function DurationDisplay({ milliseconds }: { milliseconds: number }) {
+  const { hours, minutes, seconds } = getDurationParts(milliseconds);
+
+  return (
+    <span className="inline-grid grid-cols-[3ch_auto_2ch_auto_2ch_auto] items-baseline justify-center gap-x-1 whitespace-nowrap font-mono tabular-nums">
+      <span className="text-right">{hours}</span>
+      <span className="font-sans text-[0.58em]">時間</span>
+      <span className="text-right">{minutes}</span>
+      <span className="font-sans text-[0.58em]">分</span>
+      <span className="text-right">{seconds}</span>
+      <span className="font-sans text-[0.58em]">秒</span>
+    </span>
+  );
 }
 
 export default function Home() {
@@ -269,8 +290,8 @@ export default function Home() {
 
               <div className="rounded-3xl border border-cyan-300/20 bg-black/35 p-5 text-center">
                 <p className="text-sm font-semibold text-cyan-200">経過時間</p>
-                <p className="mt-2 break-keep font-mono text-4xl font-black text-white sm:text-6xl">
-                  {elapsedText}
+                <p className="mt-2 flex min-h-16 items-center justify-center text-4xl font-black text-white sm:min-h-24 sm:text-6xl">
+                  <DurationDisplay milliseconds={elapsedMs} />
                 </p>
                 <div className="mt-4 rounded-2xl border border-white/10 bg-white/5 px-4 py-3">
                   <p className="text-xs font-semibold text-zinc-400">残り時間</p>
