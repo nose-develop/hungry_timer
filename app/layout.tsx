@@ -4,6 +4,9 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Hungry Timer",
   description: "食べたい気持ち vs 今日の自分",
+  icons: {
+    icon: "/icon.svg",
+  },
 };
 
 export default function RootLayout({
